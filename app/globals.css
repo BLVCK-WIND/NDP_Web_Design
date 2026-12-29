@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --color-ink: #13211f;
+  --color-muted: #4a5a57;
+  --color-line: #d5dfdc;
+  --color-tint: #e8f0ee;
+  --color-accent: #0f766e;
+  --color-accent-dark: #0b5c56;
+}
+
+html {
+  /* Chữ và khoảng cách đều tính bằng rem, nên cả trang lớn dần trên màn hình rộng. */
+  font-size: max(100%, calc(75% + 0.35vw));
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-ink);
+  background: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
