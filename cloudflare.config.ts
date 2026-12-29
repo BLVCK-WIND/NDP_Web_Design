@@ -12,6 +12,8 @@ export default defineConfig({
     },
     // Bật log để xem CPU time của từng request trong tab Observability.
     observability: { enabled: true },
+    // Ghi rõ để mỗi lần deploy đều bật địa chỉ ndp-web-design.<subdomain>.workers.dev.
+    workersDev: true,
     env: {
       ASSETS: bindings.assets(),
       // ID này không phải bí mật: không có token của tài khoản thì không đọc được database.
