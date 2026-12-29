@@ -2,35 +2,31 @@
   "name": "ndp-web-design",
   "version": "0.1.0",
   "private": true,
-  "dependencies": {
-    "@vinext/cloudflare": "1.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-server-dom-webpack": "19.3.1",
-    "vinext": "1.4.9"
-  },
-  "devDependencies": {
-    "@cloudflare/vite-plugin": "2.2.3",
-    "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "26.6.12",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.4.0",
-    "@vitejs/plugin-rsc": "0.5.41",
-    "cf": "1.4.0",
-    "tailwindcss": "4.3.5",
-    "typescript": "7.1.2",
-    "vite": "8.4.6"
-  },
   "type": "module",
-  "scripts": {
-    "dev": "cf dev",
-    "build": "cf build",
-    "preview": "vite preview",
-    "deploy": "cf deploy",
-    "typecheck": "cf workers types && tsc --noEmit"
-  },
   "engines": {
     "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/pull-data.mjs --remote",
+    "data:local": "node scripts/pull-data.mjs --local",
+    "dev": "npm run data:local && next dev",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "next build",
+    "preview": "wrangler dev",
+    "deploy": "npm run data && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
   }
 }

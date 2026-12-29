@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "NDP Web Design",
-  description: "Bản thử CPU: Next.js đọc một dòng từ D1.",
+  description: "Web cá nhân của Duy Phong.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

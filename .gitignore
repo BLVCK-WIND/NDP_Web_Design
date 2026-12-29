@@ -1,8 +1,9 @@
-.cloudflare/
+node_modules/
+.next/
+out/
+/data/
+.wrangler/
 .env*
-.next
-.vinext/
-/dist/
+.dev.vars*
 next-env.d.ts
-node_modules
 *.tsbuildinfo

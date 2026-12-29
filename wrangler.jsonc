@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ndp-web-design",
+  "compatibility_date": "2026-12-29",
+  // Ghi rõ để mỗi lần deploy đều bật địa chỉ workers.dev.
+  "workers_dev": true,
+  // Chưa có Worker nào: mọi request đều nhận file tĩnh, không tốn CPU.
+  // Worker nhỏ cho form liên hệ sẽ thêm ở bước 5.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ndp-web-design",
+      // Không phải bí mật: không có token của tài khoản thì không đọc được database.
+      "database_id": "294bca51-c857-4b9d-8c4a-55704e80e66a"
+    }
+  ]
+}
