@@ -7,7 +7,7 @@ export function Hero() {
         <h1 className="text-[2.5rem] leading-[1.14] font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.12] xl:text-7xl xl:leading-[1.1]">
           Trang web để khách hiểu quán bạn và nhắn ngay.
         </h1>
-        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
+        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-pretty text-muted sm:text-xl sm:leading-relaxed">
           Mình là Duy Phong. Mình thiết kế và làm trang web cho quán và shop nhỏ, từ bản mẫu đầu
           tiên đến lúc trang chạy trên mạng.
         </p>
