@@ -5,7 +5,7 @@ const steps = [
   },
   {
     title: "Làm bản mẫu",
-    text: "Mình dựng bản xem thử để bạn mở ngay trên điện thoại của mình.",
+    text: "Mình dựng bản xem thử để bạn mở ngay trên điện thoại.",
   },
   { title: "Chỉnh sửa", text: "Bạn góp ý trên bản xem thử, mình sửa lại theo góp ý." },
   { title: "Đưa lên mạng", text: "Trang chạy trên mạng, bạn có link để gửi cho khách." },
@@ -34,7 +34,7 @@ export function Process() {
             </span>
             <div>
               <h3 className="text-xl font-semibold lg:mt-8 lg:text-2xl">{step.title}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-muted">{step.text}</p>
+              <p className="mt-2 text-lg leading-relaxed text-pretty text-muted">{step.text}</p>
             </div>
           </li>
         ))}

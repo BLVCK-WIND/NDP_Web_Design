@@ -23,10 +23,10 @@ export function Contact() {
           </div>
           <div>
             <dt className="text-lg">Email</dt>
-            <dd className="mt-1 text-xl font-semibold sm:text-2xl">
+            <dd className="text-xl font-semibold sm:text-2xl">
               <a
                 href={`mailto:${contact.email}`}
-                className="underline decoration-2 underline-offset-8 focus-visible:outline-white"
+                className="inline-block py-2 underline decoration-2 underline-offset-8 focus-visible:outline-white"
               >
                 {contact.email}
               </a>
