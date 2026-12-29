@@ -1,0 +1,8 @@
+.cloudflare/
+.env*
+.next
+.vinext/
+/dist/
+next-env.d.ts
+node_modules
+*.tsbuildinfo
