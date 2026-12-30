@@ -15,6 +15,7 @@ const pill =
 export function MobileMenu({ about }: { about: boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   // Xoay ngang thành màn hình rộng thì đã có menu máy tính, nên đóng menu này.
   useEffect(() => {
@@ -26,6 +27,7 @@ export function MobileMenu({ about }: { about: boolean }) {
 
   function show() {
     dialog.current?.showModal();
+    closeButton.current?.focus();
     setOpen(true);
   }
 
@@ -57,7 +59,12 @@ export function MobileMenu({ about }: { about: boolean }) {
             <a href="/" onClick={followLink} className="py-3 font-bold tracking-tight sm:text-lg">
               NDP Web Design
             </a>
-            <button type="button" onClick={() => dialog.current?.close()} className={pill}>
+            <button
+              ref={closeButton}
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className={pill}
+            >
               <Icon path="m4 1 10 10M14 1 4 11" />
               Đóng
             </button>
@@ -71,7 +78,7 @@ export function MobileMenu({ about }: { about: boolean }) {
                   href={link.href}
                   onClick={followLink}
                   aria-current={current ? "page" : undefined}
-                  className="flex max-h-31 min-h-14 flex-1 items-end justify-between border-b-[1.5px] border-[#9c89de] pb-2.5 text-[1.625rem] leading-tight font-bold tracking-tight uppercase"
+                  className="flex max-h-31 min-h-12 flex-1 items-end justify-between border-b-[1.5px] border-[#9c89de] pb-2.5 text-[1.625rem] leading-tight font-bold tracking-tight uppercase"
                 >
                   {link.label}
                   {current && (
@@ -85,7 +92,7 @@ export function MobileMenu({ about }: { about: boolean }) {
             {...(about
               ? { href: cvUrl, download: true }
               : { href: contact.zaloUrl, target: "_blank", rel: "noopener" })}
-            className={`mt-4 flex h-13.5 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${about ? "bg-accent" : "bg-ink"}`}
+            className={`mt-[clamp(1rem,5svh,2.5rem)] flex h-13.5 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${about ? "bg-accent" : "bg-ink"}`}
           >
             {about ? "Tải CV (PDF)" : "Nhắn Zalo"}
             {!about && <span className="sr-only"> (mở tab mới)</span>}
