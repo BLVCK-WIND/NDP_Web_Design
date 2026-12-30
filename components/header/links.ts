@@ -1,3 +1,4 @@
+export const homeUrl = "/";
 export const aboutUrl = "/gioi-thieu";
 // Bản CV không có số điện thoại. Đừng thay bằng bản gốc: repo và trang này đều công khai.
 export const cvUrl = "/cv/nguyen-duy-phong-java-backend.pdf";

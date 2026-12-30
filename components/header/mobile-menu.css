@@ -1,36 +1,90 @@
-.mobile-menu {
+/*
+ * Rèm lụa. Chỉ đổi transform và opacity. Mọi bước do data-phase điều khiển và hộp thoại chỉ bị gỡ
+ * khi rèm đã cuốn xong, nên không cần overlay, transition-behavior hay @starting-style.
+ */
+.menu-curtain {
+  --hem: 3.5rem;
+
+  /* Mép dưới cong, nằm khuất dưới màn hình khi rèm đã phủ hết. */
+  height: calc(100% + var(--hem));
+  border-radius: 0 0 50% 50% / 0 0 var(--hem) var(--hem);
   background: #e6defd url("/about/lua-menu.webp") center / cover;
+  box-shadow: 0 6px 24px rgb(60 40 130 / 0.16);
+  transform: translate3d(0, -104%, 0);
+  transition: transform 620ms cubic-bezier(0.65, 0, 0.25, 1) 130ms;
+  will-change: transform;
+}
 
-  /* Trình duyệt chưa hiểu @starting-style thì menu hiện ngay, không có hiệu ứng. */
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      opacity 220ms ease-out,
-      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Trùng chỗ với thanh thật bên dưới, chỉ tan khi mép rèm đã cuốn tới đây. */
+.menu-top {
+  opacity: 0;
+  transition: opacity 150ms linear 560ms;
+}
 
-    /* Hiệu ứng lúc đóng cần giữ menu ở lớp trên cùng. Safari chưa hỗ trợ thì đóng ngay. */
-    @supports (overlay: auto) {
-      transition:
-        opacity 220ms ease-out,
-        transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-        overlay 320ms allow-discrete,
-        display 320ms allow-discrete;
+.menu-item {
+  opacity: 0;
+  transform: translate3d(0, 0.875rem, 0);
+  transition:
+    opacity 170ms linear calc(var(--out) * 22ms),
+    transform 240ms cubic-bezier(0.4, 0, 1, 1) calc(var(--out) * 22ms);
+  will-change: transform, opacity;
+}
 
-      &:not([open]) {
-        opacity: 0;
-        transform: translateY(-1.5rem);
-      }
-    }
+[data-phase="closing"][data-turned] {
+  .menu-curtain {
+    transition-delay: 0ms;
+  }
 
-    @starting-style {
-      &[open] {
-        opacity: 0;
-        transform: translateY(-1.5rem);
-      }
-    }
+  .menu-top {
+    transition-delay: 430ms;
   }
 }
 
-/* Khoá cuộn trang phía sau. */
-html:has(.mobile-menu[open]) {
-  overflow: hidden;
+[data-phase="open"],
+[data-phase="leaving"],
+[data-phase="covered"] {
+  .menu-curtain {
+    transform: translate3d(0, 0, 0);
+    transition: transform 680ms cubic-bezier(0.45, 0.05, 0.15, 1);
+  }
+
+  .menu-top {
+    opacity: 1;
+    transition: opacity 160ms linear 90ms;
+  }
+}
+
+[data-phase="open"] {
+  --wait: 280ms;
+
+  &[data-turned] {
+    --wait: 0ms;
+  }
+
+  .menu-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 320ms linear calc(var(--wait) + var(--in) * 65ms),
+      transform 560ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wait) + var(--in) * 65ms);
+  }
+}
+
+/* Đang đổi trang: rèm che kín, chỉ mục vừa chọn ở lại. */
+:is([data-phase="leaving"], [data-phase="covered"]) .menu-item[data-target] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0ms;
+}
+
+/* Giảm chuyển động: chỉ mờ vào, mờ ra. */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu :is(.menu-curtain, .menu-top, .menu-item) {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+
+  :is([data-phase="closed"], [data-phase="closing"]) .menu-curtain {
+    opacity: 0;
+  }
 }

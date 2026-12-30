@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import { MenuProvider } from "@/components/header/menu-provider";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -16,8 +17,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className={beVietnamPro.variable}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="vi" data-scroll-behavior="smooth" className={beVietnamPro.variable}>
+      <body className="font-sans antialiased">
+        <MenuProvider>{children}</MenuProvider>
+      </body>
     </html>
   );
 }

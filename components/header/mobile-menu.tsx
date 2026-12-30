@@ -1,84 +1,106 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { contact } from "@/lib/contact";
-import { aboutUrl, cvUrl, links } from "./links";
+import { aboutUrl, cvUrl, homeUrl, links } from "./links";
+import type { MenuState } from "./menu-provider";
+import { MenuPill } from "./menu-pill";
 import "./mobile-menu.css";
 
-const pill =
-  "flex h-11 w-25.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-folder-dark bg-white text-[0.9375rem] font-semibold";
+const silkUrl = "/about/lua-menu.webp";
 
-/**
- * State duy nhất: menu đang mở hay đóng. Dùng thẻ <dialog> của trình duyệt nên phím Esc, giữ tiêu
- * điểm trong menu và trả tiêu điểm về nút Menu đều có sẵn.
- */
-export function MobileMenu({ about }: { about: boolean }) {
-  const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-
-  // Xoay ngang thành màn hình rộng thì đã có menu máy tính, nên đóng menu này.
+/** Giao diện menu. State nằm ở MenuProvider, chuyển động nằm ở mobile-menu.css. */
+export function MobileMenu({
+  ref,
+  about,
+  state,
+  onToggle,
+  onFollow,
+  onEscape,
+  onForcedClose,
+}: {
+  ref: RefObject<HTMLDialogElement | null>;
+  about: boolean;
+  state: MenuState;
+  onToggle: () => void;
+  onFollow: (event: MouseEvent<HTMLAnchorElement>) => void;
+  onEscape: () => void;
+  onForcedClose: () => void;
+}) {
   useEffect(() => {
-    const wide = window.matchMedia("(width >= 48rem)");
-    const closeWhenWide = () => wide.matches && dialog.current?.close();
-    wide.addEventListener("change", closeWhenWide);
-    return () => wide.removeEventListener("change", closeWhenWide);
+    // Giải mã ảnh lụa trước, để lần mở đầu tiên không khựng. Máy tính không dùng nên không tải.
+    if (window.matchMedia("(min-width: 48rem)").matches) return;
+    const silk = new Image();
+    silk.src = silkUrl;
+    silk.decode().catch(() => {});
   }, []);
 
-  function show() {
-    dialog.current?.showModal();
-    closeButton.current?.focus();
-    setOpen(true);
-  }
-
-  function followLink(event: MouseEvent<HTMLAnchorElement>) {
-    const url = new URL(event.currentTarget.href);
-    // Link sang trang khác: để menu nguyên cho tới khi trang mới hiện ra.
-    if (url.pathname !== window.location.pathname) return;
-    dialog.current?.close();
-    if (!url.hash) {
-      event.preventDefault();
-      window.scrollTo({ top: 0 });
+  // Khoá cuộn bằng cách chặn cử chỉ, không đổi CSS của trang nên trang phía sau không nhảy.
+  // React gắn touchmove và wheel kiểu passive, nên phải tự gắn mới chặn được.
+  useEffect(() => {
+    const menu = ref.current;
+    if (!menu) return;
+    const body = menu.querySelector(".menu-body")!;
+    function block(event: Event) {
+      if (body.scrollHeight <= body.clientHeight) event.preventDefault();
     }
-  }
+    function blockKeys(event: KeyboardEvent) {
+      if (/^(Arrow|Page|Home|End)/.test(event.key)) block(event);
+    }
+    menu.addEventListener("touchmove", block, { passive: false });
+    menu.addEventListener("wheel", block, { passive: false });
+    menu.addEventListener("keydown", blockKeys);
+    return () => {
+      menu.removeEventListener("touchmove", block);
+      menu.removeEventListener("wheel", block);
+      menu.removeEventListener("keydown", blockKeys);
+    };
+  }, [ref]);
+
+  const isTarget = (href: string) =>
+    state.target !== null && new URL(href, window.location.href).href === state.target;
 
   return (
-    <>
-      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={show} className={pill}>
-        <Icon path="M1 2.5h16M1 9.5h16" />
-        Menu
-      </button>
-      <dialog
-        ref={dialog}
-        aria-label="Menu"
-        onClose={() => setOpen(false)}
-        className="mobile-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain text-ink"
-      >
+    <dialog
+      ref={ref}
+      aria-label="Menu"
+      data-phase={state.phase}
+      data-turned={state.turned || undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (state.phase === "open") onEscape();
+      }}
+      // Có trình duyệt vẫn tự đóng khi bấm Esc hai lần liền.
+      onClose={onForcedClose}
+      className="mobile-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent text-ink backdrop:bg-transparent"
+    >
+      <div className="menu-curtain absolute inset-x-0 top-0" />
+      <div className="menu-body absolute inset-0 overflow-y-auto overscroll-contain">
         <div className="flex min-h-full flex-col px-5 pb-[clamp(1rem,6svh,3rem)] sm:px-8">
-          <div className="flex h-16 shrink-0 items-center justify-between">
-            <a href="/" onClick={followLink} className="py-3 font-bold tracking-tight sm:text-lg">
+          <div className="menu-top flex h-16 shrink-0 items-center justify-between">
+            <a
+              href={homeUrl}
+              onClick={onFollow}
+              className="py-3 font-bold tracking-tight sm:text-lg"
+            >
               NDP Web Design
             </a>
-            <button
-              ref={closeButton}
-              type="button"
-              onClick={() => dialog.current?.close()}
-              className={pill}
-            >
-              <Icon path="m4 1 10 10M14 1 4 11" />
+            <MenuPill icon="m4 1 10 10M14 1 4 11" onClick={onToggle}>
               Đóng
-            </button>
+            </MenuPill>
           </div>
           <nav aria-label="Menu điện thoại" className="flex flex-1 flex-col">
-            {links.map((link) => {
+            {links.map((link, index) => {
               const current = about && link.href === aboutUrl;
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={followLink}
+                  onClick={onFollow}
                   aria-current={current ? "page" : undefined}
-                  className="flex max-h-31 min-h-12 flex-1 items-end justify-between border-b-[1.5px] border-[#9c89de] pb-2.5 text-[1.625rem] leading-tight font-bold tracking-tight uppercase"
+                  data-target={isTarget(link.href) || undefined}
+                  style={order(index)}
+                  className="menu-item flex max-h-31 min-h-12 flex-1 items-end justify-between border-b-[1.5px] border-[#9c89de] pb-2.5 text-[1.625rem] leading-tight font-bold tracking-tight uppercase"
                 >
                   {link.label}
                   {current && (
@@ -92,26 +114,19 @@ export function MobileMenu({ about }: { about: boolean }) {
             {...(about
               ? { href: cvUrl, download: true }
               : { href: contact.zaloUrl, target: "_blank", rel: "noopener" })}
-            className={`mt-[clamp(1rem,5svh,2.5rem)] flex h-13.5 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${about ? "bg-accent" : "bg-ink"}`}
+            style={order(links.length)}
+            className={`menu-item mt-[clamp(1rem,5svh,2.5rem)] flex h-13.5 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${about ? "bg-accent" : "bg-ink"}`}
           >
             {about ? "Tải CV (PDF)" : "Nhắn Zalo"}
             {!about && <span className="sr-only"> (mở tab mới)</span>}
           </a>
         </div>
-      </dialog>
-    </>
+      </div>
+    </dialog>
   );
 }
 
-function Icon({ path }: { path: string }) {
-  return (
-    <svg
-      viewBox="0 0 18 12"
-      aria-hidden="true"
-      className="h-3 w-4.5 fill-none stroke-current stroke-2"
-      strokeLinecap="round"
-    >
-      <path d={path} />
-    </svg>
-  );
+/** Thứ tự lúc vào (từ trên xuống) và lúc lui (từ dưới lên). */
+function order(index: number) {
+  return { "--in": index, "--out": Math.max(0, links.length - 1 - index) } as CSSProperties;
 }

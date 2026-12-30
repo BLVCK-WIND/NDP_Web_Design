@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { contact } from "@/lib/contact";
 import { HeaderBar } from "./header-bar";
-import { aboutUrl, links } from "./links";
-import { MobileMenu } from "./mobile-menu";
+import { aboutUrl, homeUrl, links } from "./links";
+import { MenuButton } from "./menu-button";
 
 /**
  * `about`: đang ở trang Giới thiệu. Trang đó dành cho nhà tuyển dụng nên không có nút Zalo,
@@ -11,18 +12,18 @@ export function SiteHeader({ about = false }: { about?: boolean }) {
   return (
     <HeaderBar className={about ? "max-md:-mb-16 md:absolute md:inset-x-0 md:top-0 md:z-1" : ""}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 max-md:h-16 max-[23.4rem]:gap-2 sm:gap-6 sm:px-8 md:py-5">
-        <a
-          href="/"
+        <Link
+          href={homeUrl}
           className="py-3 font-bold tracking-tight whitespace-nowrap sm:text-lg md:text-xl"
         >
           NDP Web Design
-        </a>
+        </Link>
         <nav
           aria-label="Điều hướng chính"
           className="flex gap-10 whitespace-nowrap max-md:hidden max-md:noscript:flex max-md:noscript:gap-3 max-md:noscript:text-xs"
         >
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               aria-current={about && link.href === aboutUrl ? "page" : undefined}
@@ -31,7 +32,7 @@ export function SiteHeader({ about = false }: { about?: boolean }) {
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-3.5 md:hidden max-[23.4rem]:gap-2 noscript:hidden">
@@ -46,7 +47,7 @@ export function SiteHeader({ about = false }: { about?: boolean }) {
               <span className="sr-only"> (mở tab mới)</span>
             </a>
           )}
-          <MobileMenu about={about} />
+          <MenuButton />
         </div>
       </div>
     </HeaderBar>
