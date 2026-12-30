@@ -1,0 +1,29 @@
+.mobile-menu {
+  background: #e6defd url("/about/lua-menu.webp") center / cover;
+
+  /* Trình duyệt chưa hiểu @starting-style thì menu hiện ngay, không có hiệu ứng. */
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 220ms ease-out,
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+
+    &:not([open]) {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        transform: translateY(-1.5rem);
+      }
+    }
+  }
+}
+
+/* Khoá cuộn trang phía sau. */
+html:has(.mobile-menu[open]) {
+  overflow: hidden;
+}

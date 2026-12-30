@@ -4,14 +4,13 @@ import { FloatingCv } from "@/components/about/floating-cv";
 import { ProjectDeck } from "@/components/about/project-deck";
 import { ScrollFallback } from "@/components/about/scroll-fallback";
 import { SkillTabs } from "@/components/about/skill-tabs";
+import { cvUrl } from "@/components/header/links";
+import { SiteHeader } from "@/components/header/site-header";
 import { ArrowIcon } from "@/components/icons";
-import { SiteHeader } from "@/components/site-header";
 import { contact } from "@/lib/contact";
 import "./effects.css";
 
 const githubUrl = "https://github.com/BLVCK-WIND";
-// Bản CV không có số điện thoại. Đừng thay bằng bản gốc: repo và trang này đều công khai.
-const cvUrl = "/cv/nguyen-duy-phong-java-backend.pdf";
 
 export const metadata: Metadata = {
   title: "Nguyễn Duy Phong | Junior Java Backend",
@@ -30,6 +29,7 @@ const cvButton = `${button} border-accent bg-accent text-white hover:border-ink 
 export default function AboutPage() {
   return (
     <div id="gioi-thieu" className="overflow-x-clip">
+      <SiteHeader about />
       <Hero />
       <main className="relative z-2 mx-auto max-w-7xl bg-[#fefeff] px-5 sm:px-8 md:grid md:grid-cols-[minmax(0,0.595fr)_minmax(0,1fr)] md:gap-x-10 md:pt-14 md:pb-24 lg:gap-x-24">
         <div className="flex flex-col gap-14 pt-6 md:order-2 md:pt-0">
@@ -82,9 +82,8 @@ function Hero() {
               aria-hidden="true"
               className="silk absolute inset-x-0 top-0 h-[62%] md:h-[calc(5.75rem+var(--band))]"
             />
-            <div className="relative -mx-5 sm:-mx-8 md:col-span-2">
-              <SiteHeader about />
-            </div>
+            {/* Chừa chỗ cho thanh trên cùng. */}
+            <div className="h-16 shrink-0 md:hidden" />
             <p className="relative px-1.5 pt-1 max-md:mx-auto max-md:w-full max-md:max-w-104 md:col-start-2 md:row-start-2 md:self-center md:px-0">
               <span className="sr-only">Java Backend Developer</span>
               <img
@@ -225,7 +224,7 @@ function Contact() {
     { label: "GitHub", value: "BLVCK-WIND", href: githubUrl, newTab: true },
   ];
   return (
-    <section id="lien-he" className="relative z-2 overflow-clip bg-folder">
+    <section id="lien-he" className="relative z-2 overflow-clip bg-folder max-md:scroll-mt-16">
       <div aria-hidden="true" className="cloth silk absolute -inset-[8%]" />
       <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 pt-12 pb-16 sm:px-8 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-8 md:py-20">
         <h2 className="text-[1.625rem] font-bold tracking-tight uppercase md:text-3xl">Liên hệ</h2>
