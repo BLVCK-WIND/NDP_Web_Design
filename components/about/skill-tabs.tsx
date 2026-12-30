@@ -12,7 +12,7 @@ const groups = [
       "Viết đặc tả",
       "Điều phối AI",
       "Kiểm thử bằng DevTools",
-      "Code nhỏ như CRUD, lọc, tìm kiếm",
+      "Xây dựng chức năng CRUD, lọc, tìm kiếm và sắp xếp",
     ],
   },
   {
