@@ -47,7 +47,7 @@ export function ProjectVideos({ videos }: { videos: ProjectMedia[] }) {
         </p>
       </div>
       {videos.length > 1 && (
-        <ul className="grid content-start gap-3 px-1.5 max-lg:grid-cols-2 lg:col-start-2 lg:row-start-2 lg:px-0">
+        <ul className="grid content-start gap-3 px-1.5 max-lg:order-2 lg:col-start-2 lg:row-start-2 lg:px-0">
           {videos
             .filter((video) => video.url !== current.url)
             .map((video) => (
@@ -78,29 +78,40 @@ function PosterButton({
   size: "large" | "small";
   onClick: () => void;
 }) {
+  const isLarge = size === "large";
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group relative block w-full cursor-pointer overflow-hidden rounded-lg bg-ink text-left sm:rounded-xl"
+      className={`group relative w-full cursor-pointer rounded-lg text-left sm:rounded-xl ${isLarge ? "block" : "flex items-center gap-4 lg:block"}`}
     >
-      {video.poster ? (
-        <img
-          src={video.poster}
-          alt=""
-          width={1280}
-          height={720}
-          loading="lazy"
-          className="h-auto w-full"
-        />
-      ) : (
-        <span className="block aspect-video" />
-      )}
-      <PlayIcon
-        className={`absolute top-1/2 left-1/2 -translate-1/2 text-accent transition-transform motion-safe:group-hover:scale-110 ${size === "large" ? "size-14 sm:size-19" : "size-10 sm:size-13"}`}
-      />
       <span
-        className={`absolute bottom-2 left-2 rounded-full bg-ink/75 px-3 py-1 text-sm font-semibold text-white sm:bottom-3 sm:left-3 ${size === "small" ? "max-sm:hidden" : ""}`}
+        className={`relative block overflow-hidden rounded-lg bg-ink sm:rounded-xl ${isLarge ? "" : "w-36 shrink-0 sm:w-56 lg:w-auto"}`}
+      >
+        {video.poster ? (
+          <img
+            src={video.poster}
+            alt=""
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="h-auto w-full"
+          />
+        ) : (
+          <span className="block aspect-video" />
+        )}
+        <PlayIcon
+          className={`absolute top-1/2 left-1/2 -translate-1/2 text-accent transition-transform motion-safe:group-hover:scale-110 ${isLarge ? "size-14 sm:size-19" : "size-9 sm:size-13"}`}
+        />
+      </span>
+      {/* Màn hình nhỏ: tên video phụ nằm cạnh ảnh, vì ảnh quá bé để đặt chữ lên. */}
+      <span
+        className={
+          isLarge
+            ? "absolute bottom-2 left-2 rounded-full bg-ink/75 px-3 py-1 text-sm font-semibold text-white sm:bottom-3 sm:left-3"
+            : "font-semibold lg:absolute lg:bottom-3 lg:left-3 lg:rounded-full lg:bg-ink/75 lg:px-3 lg:py-1 lg:text-sm lg:text-white"
+        }
       >
         <span className="sr-only">Phát </span>
         {video.alt}

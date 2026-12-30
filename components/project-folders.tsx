@@ -139,7 +139,7 @@ function FolderContent({ project }: { project: Project }) {
         )
       )}
       {isWritten(project.summary) && (
-        <p className="px-1.5 text-lg leading-relaxed text-pretty text-muted lg:col-start-2 lg:row-start-1 lg:px-0 lg:pt-1">
+        <p className="px-1.5 text-lg leading-relaxed text-pretty text-muted max-lg:order-1 lg:col-start-2 lg:row-start-1 lg:px-0 lg:pt-1">
           {project.summary}
         </p>
       )}
@@ -148,7 +148,7 @@ function FolderContent({ project }: { project: Project }) {
           href={project.liveUrl}
           target="_blank"
           rel="noopener"
-          className="mx-1.5 mb-1.5 inline-flex min-h-13 items-center gap-2.5 justify-self-start rounded-full bg-ink px-7 text-lg font-semibold text-white transition-colors hover:bg-accent lg:col-start-2 lg:row-start-3 lg:mx-0 lg:mb-0"
+          className="mx-1.5 mb-1.5 inline-flex min-h-13 max-lg:order-3 items-center gap-2.5 justify-self-start rounded-full bg-ink px-7 text-lg font-semibold text-white transition-colors hover:bg-accent lg:col-start-2 lg:row-start-3 lg:mx-0 lg:mb-0"
         >
           Xem trang web
           <span className="sr-only">
