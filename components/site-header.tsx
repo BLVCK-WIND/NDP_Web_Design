@@ -1,33 +1,50 @@
 import { contact } from "@/lib/contact";
 
+const aboutUrl = "/gioi-thieu";
+
 const links = [
-  { href: "#du-an", label: "Dự án" },
-  { href: "#cach-lam-viec", label: "Cách làm việc" },
+  { href: "/#du-an", label: "Dự án" },
+  { href: "/#cach-lam-viec", label: "Cách làm việc" },
+  { href: aboutUrl, label: "Giới thiệu" },
+  // Trang nào cũng có phần liên hệ riêng ở cuối.
   { href: "#lien-he", label: "Liên hệ" },
 ];
 
-export function SiteHeader() {
+/** `about`: đang ở trang Giới thiệu. Trang đó dành cho nhà tuyển dụng nên không có nút Zalo. */
+export function SiteHeader({ about = false }: { about?: boolean }) {
   return (
-    <header className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2 sm:px-8 md:py-5">
-      <a href="/" className="py-3 text-lg font-bold tracking-tight md:text-xl">
+    <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2 sm:gap-6 sm:px-8 md:py-5">
+      <a href="/" className="py-3 font-bold tracking-tight whitespace-nowrap sm:text-lg md:text-xl">
         NDP Web Design
       </a>
-      <nav aria-label="Điều hướng chính" className="hidden gap-10 md:flex">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} className="py-3 text-muted hover:text-ink">
-            {link.label}
+      <nav aria-label="Điều hướng chính" className="flex gap-4 whitespace-nowrap sm:gap-6 md:gap-10">
+        {links.map((link) => {
+          const current = about && link.href === aboutUrl;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={current ? "page" : undefined}
+              className={`py-3 max-md:text-sm ${link.href === aboutUrl ? "" : "max-md:hidden"} ${
+                current ? "font-semibold text-accent" : "text-muted hover:text-ink"
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+        {!about && (
+          <a
+            href={contact.zaloUrl}
+            target="_blank"
+            rel="noopener"
+            className="py-3 text-sm font-semibold md:hidden"
+          >
+            Nhắn Zalo
+            <span className="sr-only"> (mở tab mới)</span>
           </a>
-        ))}
+        )}
       </nav>
-      <a
-        href={contact.zaloUrl}
-        target="_blank"
-        rel="noopener"
-        className="py-3 font-semibold md:hidden"
-      >
-        Nhắn Zalo
-        <span className="sr-only"> (mở tab mới)</span>
-      </a>
     </header>
   );
 }
