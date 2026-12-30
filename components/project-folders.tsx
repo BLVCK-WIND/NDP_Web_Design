@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { isWritten, projectTypeLabels, type Project } from "@/lib/projects";
 import { ArrowIcon, TabEdge, ToggleIcon } from "./icons";
 import { ProjectVideos } from "./project-videos";
@@ -23,9 +24,13 @@ export function ProjectFolders({ projects }: { projects: Project[] }) {
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [projects]);
 
-  function toggle(slug: string) {
-    const isClosing = slug === openSlug;
-    setOpenSlug(isClosing ? null : slug);
+  function toggle(slug: string, button: HTMLElement) {
+    // Thư mục phía trên đóng lại thì cả danh sách bị kéo lên. Cuộn bù để nút vừa bấm đứng yên.
+    const before = button.getBoundingClientRect().top;
+    flushSync(() => setOpenSlug(slug === openSlug ? null : slug));
+    const after = button.getBoundingClientRect().top;
+    window.scrollBy({ top: after - before, behavior: "instant" });
+
     // Bỏ hash cũ, để bấm lại đúng link đó vẫn mở được thư mục.
     if (window.location.hash) history.replaceState(null, "", window.location.pathname);
   }
@@ -40,7 +45,7 @@ export function ProjectFolders({ projects }: { projects: Project[] }) {
           afterOpen={index > 0 && projects[index - 1].slug === openSlug}
           offset={index % tabOffsets.length}
           last={index === projects.length - 1}
-          onToggle={() => toggle(project.slug)}
+          onToggle={(button) => toggle(project.slug, button)}
         />
       ))}
     </ul>
@@ -60,7 +65,7 @@ function Folder({
   afterOpen: boolean;
   offset: number;
   last: boolean;
-  onToggle: () => void;
+  onToggle: (button: HTMLElement) => void;
 }) {
   const panelId = `${project.slug}-noi-dung`;
   const tabColor = afterOpen ? "folder-dark" : "folder";
@@ -100,7 +105,7 @@ function Folder({
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={onToggle}
+            onClick={(event) => onToggle(event.currentTarget)}
             className="flex min-h-17 w-full cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 text-left sm:min-h-22 sm:rounded-3xl sm:px-7"
           >
             <span className="text-2xl font-bold tracking-tight sm:text-4xl">{project.name}</span>
