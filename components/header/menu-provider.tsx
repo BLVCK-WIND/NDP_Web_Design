@@ -64,8 +64,10 @@ export function MenuProvider({ children }: { children: ReactNode }) {
   }
 
   function toggle() {
-    if (phase === "closing") open();
-    else close();
+    if (phase === "closing") return open();
+    // Trang kia tải lâu mà bấm Đóng: đi tới chính trang đang xem để bỏ lượt đổi trang còn dở.
+    if (phase === "covered") router.replace(window.location.href, { scroll: false });
+    close();
   }
 
   function follow(event: MouseEvent<HTMLAnchorElement>) {
