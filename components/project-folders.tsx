@@ -72,7 +72,7 @@ function Folder({
       >
         {offset > 0 && <TabEdge side="left" />}
         <p
-          className={`flex min-w-28 items-center bg-current text-sm font-semibold sm:min-w-44 sm:text-base ${offset > 0 ? "" : "rounded-tl-2xl pl-5 sm:rounded-tl-3xl sm:pl-7"}`}
+          className={`-mb-px flex min-w-28 items-center bg-current text-sm font-semibold sm:min-w-44 sm:text-base ${offset > 0 ? "" : "rounded-tl-2xl pl-5 sm:rounded-tl-3xl sm:pl-7"}`}
         >
           <span className="text-ink">{projectTypeLabels[project.type]}</span>
         </p>

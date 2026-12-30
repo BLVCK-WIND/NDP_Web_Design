@@ -32,7 +32,7 @@ export function Contact() {
                     {row.value}
                   </span>
                 </span>
-                {row.newTab && <span className="sr-only">Nhắn Zalo (mở tab mới)</span>}
+                {row.newTab && <span className="sr-only">(mở tab mới)</span>}
                 <ArrowIcon className="size-5 shrink-0 text-accent sm:size-6" />
               </a>
             </li>

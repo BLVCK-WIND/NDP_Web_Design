@@ -52,7 +52,7 @@ export function TabEdge({ side }: { side: "left" | "right" }) {
       viewBox="0 0 44 42"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`-mx-px h-full w-9 shrink-0 fill-current sm:w-11 ${side === "left" ? "-scale-x-100" : ""}`}
+      className={`-mx-px h-[calc(100%+1px)] w-9 shrink-0 fill-current sm:w-11 ${side === "left" ? "-scale-x-100" : ""}`}
     >
       <path d="M0 0c22 0 22 42 44 42H0Z" />
     </svg>
