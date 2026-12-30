@@ -48,7 +48,7 @@ async nhe(){for(const [ten,css] of [['nguyên bản',''],['không will-change �
 async xoay(){const f=await nap('/',393,660),o=T(f);await mo(o);f.style.width='852px';f.style.height='393px';await wait(700);K('xoay ngang 852 khi đang mở',!o.D.open&&o.pha==='closed');f.style.width='393px';f.style.height='660px';await wait(400);await mo(o);K('  xoay lại vẫn mở được',o.D.open);f.remove()}};
 const getOp=o=>'mục '+[0,1,2,3].map(i=>(+o.x.getComputedStyle(o.muc(i)).opacity).toFixed(1)).join('/')+' rèm '+Math.round(o.rem);
 (async()=>{await wait(9000);
- if(q.get('do')==='xem')for(const p of q.get('p').split(','))for(const ms of q.get('ms').split(',')){const f=await nap(p,393,660),o=T(f);const [a,b]=ms.split('-');if(a==='mo'){await mo(o)}o.B.click?.();if(a==='mo')o.dong.click();await wait(0);for(const n of o.D.getAnimations({subtree:true})){n.pause();n.currentTime=+b}}
+ if(q.get('do')==='xem')for(const p of q.get('p').split(','))for(const ms of q.get('ms').split(',')){const f=await nap(p,393,660),o=T(f);const [a,b]=ms.split('-');o.x.setTimeout=()=>0;if(a==='dong'){await mo(o);o.dong.click()}else o.B.click();await wait(0);for(const n of o.D.getAnimations({subtree:true})){n.pause();n.currentTime=+b}}
  else for(const b of q.get('do').split(',')){const [ten,...a]=b.split(':');try{await bai[ten](...a.map(v=>isNaN(v)?v:+v))}catch(e){log('LỖI '+b+' '+e.stack)}}
  log('XONG')})();
 </script>

@@ -165,9 +165,14 @@ function isMoving(menu: HTMLElement | null) {
   return Boolean(menu?.getAnimations({ subtree: true }).length);
 }
 
-/** Chờ mọi chuyển động trong menu dừng hẳn. */
+/** Chờ mọi chuyển động trong menu dừng hẳn. Quá 1,5 giây thì đi tiếp, để rèm không bao giờ kẹt. */
 function settled(menu: HTMLElement) {
-  return Promise.allSettled(menu.getAnimations({ subtree: true }).map((item) => item.finished));
+  const moving = menu.getAnimations({ subtree: true });
+  return Promise.race([Promise.allSettled(moving.map((item) => item.finished)), wait(1500)]);
+}
+
+function wait(milliseconds: number) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
 /** Chờ ảnh đang nằm trong màn hình giải mã xong (tối đa 1,5 giây), rồi thêm hai khung hình. */
@@ -178,7 +183,7 @@ async function painted() {
   });
   await Promise.race([
     Promise.allSettled(images.map((image) => image.decode())),
-    new Promise((resolve) => setTimeout(resolve, 1500)),
+    wait(1500),
   ]);
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
