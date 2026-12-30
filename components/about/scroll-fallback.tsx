@@ -24,7 +24,7 @@ export function ScrollFallback() {
       (entries) => {
         for (const entry of entries) entry.target.classList.toggle("gone", !entry.isIntersecting);
       },
-      { root: document, rootMargin: "-16% 0px 99999px 0px" },
+      { root: document, rootMargin: "-6% 0px 99999px 0px" },
     );
     page
       .querySelectorAll(".rise, .grow, .from-left, .from-right, .draw")
