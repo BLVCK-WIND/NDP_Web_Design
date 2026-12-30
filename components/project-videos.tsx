@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { playHls } from "@/lib/play-hls";
 import type { ProjectMedia } from "@/lib/projects";
 import { PlayIcon } from "./icons";
 
@@ -19,6 +20,21 @@ export function ProjectVideos({ videos }: { videos: ProjectMedia[] }) {
     setFailed(false);
   }
 
+  const fail = useCallback(() => {
+    setPlaying(false);
+    setFailed(true);
+  }, []);
+
+  const start = useCallback(
+    (video: HTMLVideoElement | null) => {
+      if (!video) return;
+      // Nút phát vừa bị thay bằng video, nên đưa con trỏ bàn phím sang video.
+      video.focus({ preventScroll: true });
+      return playHls(video, current.url, fail);
+    },
+    [current.url, fail],
+  );
+
   return (
     <>
       <div className="lg:row-span-3">
@@ -26,17 +42,13 @@ export function ProjectVideos({ videos }: { videos: ProjectMedia[] }) {
           <video
             key={current.url}
             ref={start}
-            src={current.url}
             poster={current.poster ?? undefined}
             aria-label={current.alt}
             width={1920}
             height={1080}
             controls
             playsInline
-            onError={() => {
-              setPlaying(false);
-              setFailed(true);
-            }}
+            onError={fail}
             className="aspect-video h-auto w-full rounded-lg bg-ink sm:rounded-xl"
           />
         ) : (
@@ -59,14 +71,6 @@ export function ProjectVideos({ videos }: { videos: ProjectMedia[] }) {
       )}
     </>
   );
-}
-
-/** Nút phát vừa bị thay bằng video, nên đưa con trỏ bàn phím sang video. */
-function start(video: HTMLVideoElement | null) {
-  if (!video) return;
-  video.focus({ preventScroll: true });
-  // Máy chặn tự phát thì video vẫn hiện sẵn nút phát của trình duyệt.
-  video.play().catch(() => {});
 }
 
 function PosterButton({
