@@ -123,8 +123,8 @@ function Hero() {
             <div aria-hidden="true" className="mt-3 h-[1.5px] bg-[#9c89de] md:mt-4" />
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-pretty text-muted md:mt-5 md:text-lg md:leading-relaxed xl:text-xl xl:leading-relaxed">
               Mình là Nguyễn Duy Phong, cử nhân CNTT chuyên ngành Công nghệ Phần mềm, đang tìm việc
-              Junior Java Backend. Mình viết đặc tả nghiệp vụ, thiết kế hệ thống, giao AI viết code
-              theo đặc tả rồi tự chạy thử.
+              Junior Java Backend. Mình phân tích nghiệp vụ, viết đặc tả, thiết kế hệ thống, điều phối
+              AI triển khai và kiểm thử kết quả.
             </p>
           </div>
           <div className="mt-3 flex flex-col items-start gap-4 md:mt-0 xl:flex-row xl:items-center xl:justify-between">
