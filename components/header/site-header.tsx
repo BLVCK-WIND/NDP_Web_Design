@@ -10,7 +10,7 @@ import { MobileMenu } from "./mobile-menu";
 export function SiteHeader({ about = false }: { about?: boolean }) {
   return (
     <HeaderBar className={about ? "max-md:-mb-16 md:absolute md:inset-x-0 md:top-0 md:z-1" : ""}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 max-md:h-16 sm:gap-6 sm:px-8 md:py-5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 max-md:h-16 max-[23.4rem]:gap-2 sm:gap-6 sm:px-8 md:py-5">
         <a
           href="/"
           className="py-3 font-bold tracking-tight whitespace-nowrap sm:text-lg md:text-xl"
@@ -34,13 +34,13 @@ export function SiteHeader({ about = false }: { about?: boolean }) {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3.5 md:hidden noscript:hidden">
+        <div className="flex items-center gap-3.5 md:hidden max-[23.4rem]:gap-2 noscript:hidden">
           {!about && (
             <a
               href={contact.zaloUrl}
               target="_blank"
               rel="noopener"
-              className="py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap max-[21.5rem]:hidden"
+              className="py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap max-[23.4rem]:text-sm max-[21.5rem]:hidden"
             >
               Nhắn Zalo
               <span className="sr-only"> (mở tab mới)</span>

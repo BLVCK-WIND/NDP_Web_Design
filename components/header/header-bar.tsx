@@ -51,7 +51,7 @@ export function HeaderBar({
 
   return (
     <header
-      className={`transition-[transform,background-color,border-color] duration-300 ease-out focus-within:translate-y-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b-[1.5px] md:transform-none ${
+      className={`transition-[transform,background-color,border-color] duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b-[1.5px] md:transform-none ${
         bar.solid ? "max-md:border-folder max-md:bg-[#fefeff]" : "max-md:border-transparent"
       } ${bar.hidden ? "max-md:-translate-y-[calc(100%+1px)]" : ""} ${className}`}
     >

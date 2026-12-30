@@ -5,13 +5,20 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 220ms ease-out,
-      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      overlay 320ms allow-discrete,
-      display 320ms allow-discrete;
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
-    &:not([open]) {
-      opacity: 0;
-      transform: translateY(-1.5rem);
+    /* Hiệu ứng lúc đóng cần giữ menu ở lớp trên cùng. Safari chưa hỗ trợ thì đóng ngay. */
+    @supports (overlay: auto) {
+      transition:
+        opacity 220ms ease-out,
+        transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        overlay 320ms allow-discrete,
+        display 320ms allow-discrete;
+
+      &:not([open]) {
+        opacity: 0;
+        transform: translateY(-1.5rem);
+      }
     }
 
     @starting-style {
