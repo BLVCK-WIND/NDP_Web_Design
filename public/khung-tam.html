@@ -1,12 +1,12 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Khung tạm</title>
-<style>body{margin:0;background:#777;font:14px monospace}main{display:flex;gap:14px;transform-origin:0 0}iframe{border:0;background:#fff;flex:none}pre{background:#fff;margin:0;padding:10px;font-size:15px}</style><main></main><pre></pre>
+<style>body{margin:0;background:#777;font:14px monospace}main{display:flex;gap:14px;transform-origin:0 0}iframe{border:0;background:#fff;flex:none}pre{background:#fff;margin:0;padding:10px;font-size:13px;white-space:pre-wrap}</style><main aria-hidden="true"></main><pre></pre>
 <script>
 const q=new URLSearchParams(location.hash.slice(1)),w=(q.get('w')||'393').split(','),h=+(q.get('h')||760),ys=(q.get('y')||'0').split(','),p=q.get('p')||'/gioi-thieu',m=document.querySelector('main'),log=t=>document.querySelector('pre').textContent+=t+'\n';
 const wait=t=>new Promise(r=>setTimeout(r,t));if(q.get('z'))m.style.zoom=q.get('z');
-const jobs=[];for(const W of w)for(const y of ys){const f=document.createElement('iframe');f.style.width=W+'px';f.style.height=h+'px';m.append(f);jobs.push(new Promise(r=>f.onload=async()=>{const x=f.contentWindow,d=f.contentDocument;await wait(900);x.scrollTo({top:y==='end'?1e6:+y,behavior:'instant'});await wait(700);r({f,x,d,W,y})}));f.src=p}
+const jobs=[];for(const W of w)for(const y of ys){const f=document.createElement('iframe');f.style.width=W+'px';f.style.height=h+'px';m.append(f);jobs.push(new Promise(r=>f.onload=async()=>{const x=f.contentWindow,d=f.contentDocument;{const c=d.createElement('style');c.textContent='html{scrollbar-width:none}';d.head.append(c)}await wait(900);x.scrollTo({top:y==='end'?1e6:+y,behavior:'instant'});await wait(700);r({f,x,d,W,y})}));f.src=p}
 const over=d=>{const W=d.documentElement.clientWidth;return[...d.querySelectorAll('body *')].filter(e=>{if(e.closest('.silk,[aria-hidden=true]')||e.closest('.deck'))return false;const r=e.getBoundingClientRect();return r.width&&(r.right>W+1||r.left<-1)&&!e.classList.contains('sr-only')}).slice(0,4).map(e=>e.tagName+'.'+String(e.className).slice(0,40))};
 Promise.all(jobs).then(async a=>{
- for(const{x,d,W,y}of a)log(`w=${W} y=${y}->${Math.round(x.scrollY)} cao=${d.documentElement.scrollHeight} rộng=${d.documentElement.scrollWidth}/${x.innerWidth} tràn=${JSON.stringify(over(d))}`);
+ for(const{x,d,W,y}of a)log(`w=${W} y=${y}->${Math.round(x.scrollY)} cao=${d.documentElement.scrollHeight} rộng=${d.documentElement.scrollWidth}/${d.documentElement.clientWidth} tràn=${JSON.stringify(over(d))}`);
  const act=q.get('do');if(act==='swipe'){
   const {x,d}=a[0],deck=d.querySelector('.deck'),cs=()=>[...d.querySelectorAll('.deck-card')].map(c=>c.style.transform.replace(/translate3d|px|scale|rotate/g,'')+(c.style.visibility==='hidden'?' ẩn':'')).join(' | ');
   deck.setPointerCapture=()=>{};const ev=(t,X,Y)=>deck.dispatchEvent(new x.PointerEvent(t,{clientX:X,clientY:Y,pointerId:1,isPrimary:true,button:t==='pointermove'?-1:0,bubbles:true}));
