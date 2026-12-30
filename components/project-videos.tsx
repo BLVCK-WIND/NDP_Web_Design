@@ -110,7 +110,7 @@ function PosterButton({
         className={
           isLarge
             ? "absolute bottom-2 left-2 rounded-full bg-ink/75 px-3 py-1 text-sm font-semibold text-white sm:bottom-3 sm:left-3"
-            : "font-semibold lg:absolute lg:bottom-3 lg:left-3 lg:rounded-full lg:bg-ink/75 lg:px-3 lg:py-1 lg:text-sm lg:text-white"
+            : "font-semibold text-balance lg:absolute lg:bottom-3 lg:left-3 lg:rounded-full lg:bg-ink/75 lg:px-3 lg:py-1 lg:text-sm lg:text-white"
         }
       >
         <span className="sr-only">Phát </span>
