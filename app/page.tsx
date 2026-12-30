@@ -1,8 +1,8 @@
 import { Contact } from "@/components/contact";
+import { SiteHeader } from "@/components/header/site-header";
 import { Hero } from "@/components/hero";
 import { Process } from "@/components/process";
 import { Projects } from "@/components/projects";
-import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
   return (

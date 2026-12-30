@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Trình duyệt tắt JavaScript. */
+@custom-variant noscript (@media (scripting: none));
+
 @theme {
   --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
   --color-ink: #17181a;
