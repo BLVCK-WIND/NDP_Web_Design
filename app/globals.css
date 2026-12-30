@@ -23,6 +23,8 @@ html {
   /* Chữ và khoảng cách đều tính bằng rem, nên cả trang lớn dần trên màn hình rộng. */
   font-size: max(100%, calc(75% + 0.35vw));
   scroll-behavior: smooth;
+  /* project-folders.tsx tự giữ vị trí cuộn, vì Safari chưa có tính năng này. */
+  overflow-anchor: none;
 }
 
 body {
