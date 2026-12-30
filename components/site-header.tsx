@@ -10,7 +10,10 @@ const links = [
   { href: "#lien-he", label: "Liên hệ" },
 ];
 
-/** `about`: đang ở trang Giới thiệu. Trang đó dành cho nhà tuyển dụng nên không có nút Zalo. */
+/**
+ * `about`: đang ở trang Giới thiệu. Trang đó dành cho nhà tuyển dụng nên không có nút Zalo,
+ * và menu nằm trên dải lụa nên chữ dùng màu đậm.
+ */
 export function SiteHeader({ about = false }: { about?: boolean }) {
   return (
     <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2 sm:gap-6 sm:px-8 md:py-5">
@@ -18,21 +21,18 @@ export function SiteHeader({ about = false }: { about?: boolean }) {
         NDP Web Design
       </a>
       <nav aria-label="Điều hướng chính" className="flex gap-4 whitespace-nowrap sm:gap-6 md:gap-10">
-        {links.map((link) => {
-          const current = about && link.href === aboutUrl;
-          return (
-            <a
-              key={link.href}
-              href={link.href}
-              aria-current={current ? "page" : undefined}
-              className={`py-3 max-md:text-sm ${link.href === aboutUrl ? "" : "max-md:hidden"} ${
-                current ? "font-semibold text-accent" : "text-muted hover:text-ink"
-              }`}
-            >
-              {link.label}
-            </a>
-          );
-        })}
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            aria-current={about && link.href === aboutUrl ? "page" : undefined}
+            className={`py-3 aria-[current]:font-bold max-md:text-sm ${
+              link.href === aboutUrl ? "" : "max-md:hidden"
+            } ${about ? "text-ink hover:text-accent" : "text-muted hover:text-ink"}`}
+          >
+            {link.label}
+          </a>
+        ))}
         {!about && (
           <a
             href={contact.zaloUrl}

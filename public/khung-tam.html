@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Khung tạm</title>
+<style>body{margin:0;background:#777;font:14px monospace}main{display:flex;gap:14px;transform-origin:0 0}iframe{border:0;background:#fff;flex:none}pre{background:#fff;margin:0;padding:10px;font-size:15px}</style><main></main><pre></pre>
+<script>
+const q=new URLSearchParams(location.hash.slice(1)),w=(q.get('w')||'393').split(','),h=+(q.get('h')||760),ys=(q.get('y')||'0').split(','),p=q.get('p')||'/gioi-thieu',m=document.querySelector('main'),log=t=>document.querySelector('pre').textContent+=t+'\n';
+const wait=t=>new Promise(r=>setTimeout(r,t));if(q.get('z'))m.style.zoom=q.get('z');
+const jobs=[];for(const W of w)for(const y of ys){const f=document.createElement('iframe');f.style.width=W+'px';f.style.height=h+'px';m.append(f);jobs.push(new Promise(r=>f.onload=async()=>{const x=f.contentWindow,d=f.contentDocument;await wait(900);x.scrollTo({top:y==='end'?1e6:+y,behavior:'instant'});await wait(700);r({f,x,d,W,y})}));f.src=p}
+const over=d=>{const W=d.documentElement.clientWidth;return[...d.querySelectorAll('body *')].filter(e=>{if(e.closest('.silk,[aria-hidden=true]')||e.closest('.deck'))return false;const r=e.getBoundingClientRect();return r.width&&(r.right>W+1||r.left<-1)&&!e.classList.contains('sr-only')}).slice(0,4).map(e=>e.tagName+'.'+String(e.className).slice(0,40))};
+Promise.all(jobs).then(async a=>{
+ for(const{x,d,W,y}of a)log(`w=${W} y=${y}->${Math.round(x.scrollY)} cao=${d.documentElement.scrollHeight} rộng=${d.documentElement.scrollWidth}/${x.innerWidth} tràn=${JSON.stringify(over(d))}`);
+ const act=q.get('do');if(act==='swipe'){
+  const {x,d}=a[0],deck=d.querySelector('.deck'),cs=()=>[...d.querySelectorAll('.deck-card')].map(c=>c.style.transform.replace(/translate3d|px|scale|rotate/g,'')+(c.style.visibility==='hidden'?' ẩn':'')).join(' | ');
+  deck.setPointerCapture=()=>{};const ev=(t,X,Y)=>deck.dispatchEvent(new x.PointerEvent(t,{clientX:X,clientY:Y,pointerId:1,isPrimary:true,button:t==='pointermove'?-1:0,bubbles:true}));
+  const drag=async(...X)=>{ev('pointerdown',200,300);for(const n of X){ev('pointermove',200+n,300);await wait(16)}};
+  log('đầu: '+cs());await drag(-10,-40,-80,-120);log('đang kéo: '+cs());if(q.get('hold'))return;ev('pointerup',80,300);await wait(1000);log('sau vuốt trái: '+cs());await drag(-10,-60,-130);ev('pointerup',70,300);await wait(1000);log('vuốt trái nữa: '+cs());await drag(10,60,130);ev('pointerup',330,300);await wait(1000);log('vuốt phải: '+cs());
+  d.querySelectorAll('[role=tab]')[1].click();await wait(700);log('tab 2 mở: '+(d.querySelectorAll('.skill-panel')[1].dataset.closed===undefined)+' '+x.getComputedStyle(d.querySelectorAll('.skill-panel')[0]).visibility)}
+ if(act==='reload'){const{f,x}=a[0];const st=()=>{const D=f.contentDocument,X=f.contentWindow;return[...D.querySelectorAll('.rise,.from-left,.from-right,.grow,.sink')].filter(e=>{const r=e.getBoundingClientRect();return r.top<X.innerHeight*.6&&r.bottom>X.innerHeight*.3&&r.height}).map(e=>e.className.split(' ')[0]+':'+(+X.getComputedStyle(e).opacity).toFixed(2)).join(' ')};
+  log('giữa trang: '+st());x.location.reload();await wait(2500);log('sau tải lại, y='+Math.round(f.contentWindow.scrollY)+': '+st());f.contentWindow.scrollTo({top:300,behavior:'instant'});await wait(600);log('cuộn ngược y=300, ảnh mờ còn: '+f.contentWindow.getComputedStyle(f.contentDocument.querySelector('.hero-stage')).opacity);f.contentWindow.scrollTo({top:0,behavior:'instant'});await wait(600);log('về đầu: '+f.contentWindow.getComputedStyle(f.contentDocument.querySelector('.hero-stage')).opacity)}
+ if(act==='tab'){a[0].d.querySelectorAll('[role=tab]')[1].click()}
+ log('XONG')});
+</script>
