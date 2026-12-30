@@ -2,11 +2,24 @@
   {
     "slug": "tan-an-fish",
     "name": "Tân An Fish",
-    "summary": "[CẦN BỔ SUNG]",
-    "problem": "[CẦN BỔ SUNG]",
+    "summary": "Trang giới thiệu hải sản nuôi hồ nước lợ ở Thuận An, Huế.",
+    "problem": "",
     "type": "landing",
     "coverImage": "/projects/tan-an-fish-desktop.webp",
     "liveUrl": "https://tanan-fish.phongduy.workers.dev",
-    "media": []
+    "media": [
+      {
+        "kind": "video",
+        "url": "/videos/tan-an-fish-promo.mp4",
+        "alt": "Video promo · 20 giây",
+        "poster": "/projects/tan-an-fish-promo.webp"
+      },
+      {
+        "kind": "video",
+        "url": "/videos/tan-an-fish-luot-trang.mp4",
+        "alt": "Lướt cả trang · 40 giây",
+        "poster": "/projects/tan-an-fish-luot-trang.webp"
+      }
+    ]
   }
 ]

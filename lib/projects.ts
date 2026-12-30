@@ -31,5 +31,5 @@ export const projects = data as Project[];
 
 /** Nội dung chưa viết xong thì ẩn, không để khách thấy dòng nhắc việc. */
 export function isWritten(text: string) {
-  return !text.includes("[CẦN BỔ SUNG]");
+  return text !== "" && !text.includes("[CẦN BỔ SUNG]");
 }

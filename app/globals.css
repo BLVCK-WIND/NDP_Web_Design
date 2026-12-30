@@ -2,12 +2,21 @@
 
 @theme {
   --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
-  --color-ink: #13211f;
-  --color-muted: #4a5a57;
-  --color-line: #d5dfdc;
-  --color-tint: #e8f0ee;
-  --color-accent: #0f766e;
-  --color-accent-dark: #0b5c56;
+  --color-ink: #17181a;
+  --color-muted: #55585c;
+  --color-line: #e5e1f1;
+  --color-tint: #f6f3fe;
+  --color-folder: #d8cefb;
+  --color-folder-dark: #c0b1f4;
+  --color-accent: #5a41b5;
+  --animate-open: open 220ms ease-out;
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
 }
 
 html {
@@ -18,7 +27,7 @@ html {
 
 body {
   color: var(--color-ink);
-  background: #fff;
+  background: #fefeff;
 }
 
 :focus-visible {
