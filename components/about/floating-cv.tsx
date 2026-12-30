@@ -11,21 +11,29 @@ export function FloatingCv({ cvUrl, className }: { cvUrl: string; className: str
     const contact = document.getElementById("lien-he");
     if (!intro || !contact) return;
 
+    // Nới vùng quan sát ra hết phía dưới (hoặc phía trên) màn hình, nên cuộn vọt qua cũng không sót.
     let pastIntro = false;
     let atContact = false;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === intro) {
-          pastIntro = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        } else {
-          atContact = entry.isIntersecting || entry.boundingClientRect.top < 0;
-        }
-      }
-      setShown(pastIntro && !atContact);
-    });
-    observer.observe(intro);
-    observer.observe(contact);
-    return () => observer.disconnect();
+    const introObserver = new IntersectionObserver(
+      ([entry]) => {
+        pastIntro = !entry.isIntersecting;
+        setShown(pastIntro && !atContact);
+      },
+      { root: document, rootMargin: "0px 0px 99999px 0px" },
+    );
+    const contactObserver = new IntersectionObserver(
+      ([entry]) => {
+        atContact = entry.isIntersecting;
+        setShown(pastIntro && !atContact);
+      },
+      { root: document, rootMargin: "99999px 0px 0px 0px" },
+    );
+    introObserver.observe(intro);
+    contactObserver.observe(contact);
+    return () => {
+      introObserver.disconnect();
+      contactObserver.disconnect();
+    };
   }, []);
 
   return (
