@@ -39,7 +39,7 @@ export function FloatingCv({ cvUrl, className }: { cvUrl: string; className: str
   return (
     <p
       inert={!shown}
-      className={`pointer-events-none fixed inset-x-0 bottom-[max(1.125rem,env(safe-area-inset-bottom))] z-10 flex justify-center transition duration-400 ease-[cubic-bezier(.2,.8,.2,1)] md:hidden ${shown ? "" : "translate-y-32 opacity-0"}`}
+      className={`pointer-events-none fixed inset-x-0 bottom-[max(1.125rem,env(safe-area-inset-bottom))] z-10 flex justify-end px-5 transition duration-400 ease-[cubic-bezier(.2,.8,.2,1)] md:hidden ${shown ? "" : "translate-y-32 opacity-0"}`}
     >
       <a
         href={cvUrl}
