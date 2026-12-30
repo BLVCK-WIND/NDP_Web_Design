@@ -11,9 +11,11 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "cf build",
     "data": "node scripts/pull-projects.mjs",
+    "video": "node scripts/cut-video.mjs",
     "db:local": "cf d1 migrations apply 294bca51-c857-4b9d-8c4a-55704e80e66a --local"
   },
   "dependencies": {
+    "hls.js": "1.7.5",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

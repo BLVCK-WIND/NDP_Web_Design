@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --color-ink: #17181a;
+  --color-muted: #55585c;
+  --color-line: #e5e1f1;
+  --color-tint: #f6f3fe;
+  --color-folder: #d8cefb;
+  --color-folder-dark: #c0b1f4;
+  --color-accent: #5a41b5;
+  --animate-open: open 220ms ease-out;
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+}
+
+html {
+  /* Chữ và khoảng cách đều tính bằng rem, nên cả trang lớn dần trên màn hình rộng. */
+  font-size: max(100%, calc(75% + 0.35vw));
+  scroll-behavior: smooth;
+  /* project-folders.tsx tự giữ vị trí cuộn, vì Safari chưa có tính năng này. */
+  overflow-anchor: none;
+}
+
+body {
+  color: var(--color-ink);
+  background: #fefeff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
