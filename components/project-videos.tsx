@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { playHls } from "@/lib/play-hls";
 import type { ProjectMedia } from "@/lib/projects";
+import { logVideo } from "@/lib/video-log";
 import { PlayIcon } from "./icons";
 
 type Status = "idle" | "loading" | "retrying" | "playing" | "failed";
@@ -32,6 +33,7 @@ export function ProjectVideos({ videos }: { videos: ProjectMedia[] }) {
       if (!video) return;
       // Nút phát vừa bị thay bằng video, nên đưa con trỏ bàn phím sang video.
       video.focus({ preventScroll: true });
+      logVideo(video, current.url);
       return playHls(video, current.url, {
         start: () => setStatus("playing"),
         retry: () => setStatus("retrying"),
