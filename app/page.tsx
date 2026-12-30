@@ -1,7 +1,7 @@
 import { Contact } from "@/components/contact";
-import { FeaturedProjects } from "@/components/featured-projects";
 import { Hero } from "@/components/hero";
 import { Process } from "@/components/process";
+import { Projects } from "@/components/projects";
 import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <FeaturedProjects />
+        <Projects />
         <Process />
         <Contact />
       </main>

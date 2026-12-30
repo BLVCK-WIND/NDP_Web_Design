@@ -15,26 +15,23 @@ export function Process() {
   return (
     <section
       id="cach-lam-viec"
-      className="mx-auto max-w-7xl scroll-mt-6 px-5 py-20 sm:px-8 lg:py-32"
+      className="mx-auto max-w-7xl scroll-mt-6 px-5 pt-16 pb-14 sm:px-8 lg:pt-28 lg:pb-24"
     >
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.15]">
-        Cách làm việc
-      </h2>
-      <ol className="mt-8 grid gap-x-10 md:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+      <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-5xl">Cách làm việc</h2>
+      <ol className="mt-7 grid gap-x-10 gap-y-7 md:grid-cols-2 lg:mt-11 lg:grid-cols-4">
         {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="grid grid-cols-[3rem_1fr] border-t border-line py-6 lg:block lg:border-t-2 lg:border-accent lg:pb-0"
-          >
+          <li key={step.title} className="flex gap-4 lg:block">
             <span
               aria-hidden="true"
-              className="text-3xl leading-none font-semibold text-accent lg:text-5xl lg:leading-none"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-folder text-lg font-bold lg:size-12 lg:text-xl"
             >
               {index + 1}
             </span>
-            <div>
-              <h3 className="text-xl font-semibold lg:mt-8 lg:text-2xl">{step.title}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-pretty text-muted">{step.text}</p>
+            <div className="pt-1.5 lg:pt-5">
+              <h3 className="text-xl font-bold tracking-tight lg:text-2xl">{step.title}</h3>
+              <p className="mt-1 text-lg leading-relaxed text-pretty text-muted lg:mt-2">
+                {step.text}
+              </p>
             </div>
           </li>
         ))}

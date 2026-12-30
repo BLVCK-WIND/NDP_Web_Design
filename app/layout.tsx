@@ -4,7 +4,7 @@ import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["vietnamese", "latin"],
-  weight: ["400", "600"],
+  weight: ["400", "600", "700"],
   variable: "--font-be-vietnam-pro",
 });
 

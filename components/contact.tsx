@@ -1,38 +1,43 @@
 import { contact } from "@/lib/contact";
-import { ZaloLink } from "./zalo-link";
+import { ArrowIcon } from "./icons";
+
+const rows = [
+  { label: `Zalo · ${contact.name}`, value: contact.phone, href: contact.zaloUrl, newTab: true },
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, newTab: false },
+];
 
 export function Contact() {
   return (
-    <section id="lien-he" className="bg-accent text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:py-28">
+    <section id="lien-he" className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 lg:pb-24">
+      <div className="grid gap-8 border-t-[1.5px] border-line pt-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-20">
         <div>
-          <h2 className="text-3xl leading-[1.2] font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.15]">
+          <h2 className="text-[2rem] leading-[1.18] font-bold tracking-[-0.03em] text-balance sm:text-5xl sm:leading-[1.15]">
             Kể mình nghe về quán của bạn.
           </h2>
-          <p className="mt-5 max-w-[32rem] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+          <p className="mt-3 text-lg leading-relaxed text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">
             Nhắn Zalo là nhanh nhất. Bạn cũng có thể gửi email.
           </p>
-          <ZaloLink variant="inverse" className="mt-8 px-8 text-lg" />
         </div>
-        <dl className="grid gap-6">
-          <div>
-            <dt className="text-lg">Zalo · {contact.name}</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {contact.phone}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-lg">Email</dt>
-            <dd className="text-xl font-semibold sm:text-2xl">
+        <ul>
+          {rows.map((row) => (
+            <li key={row.href} className="border-t-[1.5px] border-folder-dark">
               <a
-                href={`mailto:${contact.email}`}
-                className="inline-block py-2 underline decoration-2 underline-offset-8 focus-visible:outline-white"
+                href={row.href}
+                {...(row.newTab && { target: "_blank", rel: "noopener" })}
+                className="group flex items-center justify-between gap-4 py-4 sm:py-5"
               >
-                {contact.email}
+                <span>
+                  <span className="block text-muted">{row.label}</span>
+                  <span className="mt-0.5 block text-xl font-bold tracking-tight group-hover:text-accent sm:text-3xl">
+                    {row.value}
+                  </span>
+                </span>
+                {row.newTab && <span className="sr-only">Nhắn Zalo (mở tab mới)</span>}
+                <ArrowIcon className="size-5 shrink-0 text-accent sm:size-6" />
               </a>
-            </dd>
-          </div>
-        </dl>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
