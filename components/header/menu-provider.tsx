@@ -133,6 +133,30 @@ export function MenuProvider({ children }: { children: ReactNode }) {
     setState((old) => (old.phase === "open" ? { ...old, phase: "closing", turned: false } : old));
   }, [pathname]);
 
+  // Trang có cuộn mượt cho link #. Bấm Back thì trình duyệt cũng cuộn mượt về chỗ cũ, nhìn như trang bị
+  // trôi, nên tắt cuộn mượt trong lúc đó. Bấm link # cũng báo popstate, nên phải nhớ lần bấm để chừa ra.
+  useEffect(() => {
+    const root = document.documentElement;
+    let clickedAt = -Infinity;
+    let timer = 0;
+    function remember(event: Event) {
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) clickedAt = performance.now();
+    }
+    function jump() {
+      if (performance.now() - clickedAt < 100) return;
+      root.style.scrollBehavior = "auto";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => root.style.removeProperty("scroll-behavior"), 500);
+    }
+    document.addEventListener("click", remember, true);
+    window.addEventListener("popstate", jump);
+    return () => {
+      document.removeEventListener("click", remember, true);
+      window.removeEventListener("popstate", jump);
+      clearTimeout(timer);
+    };
+  }, []);
+
   // Xoay ngang thành màn hình rộng thì đã có menu máy tính.
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 48rem)");
