@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Khung tạm</title><style>body{margin:0;background:#777}iframe{border:0;background:#fff;height:660px}pre{background:#fff;margin:0;padding:10px;font:13px monospace;white-space:pre-wrap}</style><pre></pre><main aria-hidden="true"></main>
+<script>const log=t=>document.querySelector('pre').textContent+=t+'\n',wait=t=>new Promise(r=>setTimeout(r,t));
+async function mo(p,w){const f=document.createElement('iframe');f.style.width=w+'px';document.querySelector('main').append(f);await new Promise(r=>{f.onload=r;f.src=p});await wait(1500);const x=f.contentWindow;x.__pop=0;x.addEventListener('popstate',()=>x.__pop++);return{f,x,d:()=>f.contentDocument}}
+async function do_(o,viec,ten){const a=[],t0=performance.now();let c=true,p0=o.x.__pop;const v=()=>{const y=Math.round(o.x.scrollY);if(!a.length||a.at(-1)[1]!==y)a.push([Math.round(performance.now()-t0),y]);c&&o.x.requestAnimationFrame(v)};v();viec();await wait(1500);c=false;log(`${ten}: ${a.length-1} bước, ${a[0][1]} → ${a.at(-1)[1]} trong ${a.at(-1)[0]}ms, popstate ${o.x.__pop-p0} | ${o.x.location.pathname+o.x.location.hash} [${o.d().querySelector('h1').textContent.slice(0,9)}] | ${a.slice(1,5).map(b=>b.join('ms:')).join(' ')}`)}
+
+const menu=async(o,i,ten)=>{const y=Math.round(o.x.scrollY);o.d().querySelector('[data-menu-button]').click();await wait(1200);const y2=Math.round(o.x.scrollY);await do_(o,()=>o.d().querySelectorAll('dialog nav a')[i].click(),`menu ở ${y}→${y2} chọn ${ten}`);await wait(900);if(o.d().querySelector('dialog').open)log('  !! menu còn mở')};
+const back=(o,t='  Back')=>do_(o,()=>o.x.history.back(),t),fwd=o=>do_(o,()=>o.x.history.forward(),'  Forward'),cuon=async(o,y)=>{o.x.scrollTo({top:y,behavior:'instant'});await wait(300)};
+(async()=>{await wait(5000);
+let o=await mo('/',393);const nut=()=>[...o.d().querySelectorAll('main a[href^="#"]')];
+log('A. Xem dự án → menu Giới thiệu → Back → Back → Forward ×2');
+await do_(o,()=>nut()[0].click(),'Xem dự án');await cuon(o,800);await menu(o,2,'Giới thiệu');await cuon(o,1500);await back(o);await back(o);await fwd(o);await fwd(o);await back(o);
+o.f.remove();o=await mo('/',393);log('B. mục cùng trang rồi Back');await cuon(o,300);await menu(o,1,'Cách làm việc');await back(o);await fwd(o);await menu(o,1,'Cách làm việc lần nữa');await menu(o,0,'Dự án');await back(o);await back(o);
+o.f.remove();o=await mo('/',393);log('C. thẻ dự án mở thư mục');const mo2=()=>o.d().querySelector('h3 button').getAttribute('aria-expanded');o.d().querySelector('h3 button').click();await wait(300);log('  đóng: '+mo2());await do_(o,()=>nut()[1].click(),'bấm thẻ');log('  mở: '+mo2());await back(o);
+o.f.remove();o=await mo('/gioi-thieu',393);log('D. Giới thiệu → menu Liên hệ → menu Dự án → Back ×2');await menu(o,3,'Liên hệ');await menu(o,0,'Dự án');await back(o);await back(o);
+o.f.remove();o=await mo('/',1200);log('E. máy tính: Xem dự án → Giới thiệu → Back → Back');const l=()=>[...o.d().querySelectorAll('header nav a')].filter(a=>a.offsetParent);await do_(o,()=>nut()[0].click(),'Xem dự án');await do_(o,()=>l()[2].click(),'Giới thiệu');await back(o);await back(o);await do_(o,()=>l()[1].click(),'Cách làm việc');await back(o);
+o.f.remove();log('XONG')})()</script>
