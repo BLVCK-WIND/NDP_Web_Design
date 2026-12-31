@@ -101,7 +101,10 @@ export function MenuProvider({ children }: { children: ReactNode }) {
     let live = true;
     settled(menu).then(() => {
       if (!live) return;
-      if (target !== window.location.href) router.push(target, { scroll: false });
+      const samePage = new URL(target).pathname === window.location.pathname;
+      // Cùng trang thì ghi lịch sử ngay, trước khi cuộn, để Back còn nhớ chỗ đang xem.
+      if (samePage && target !== window.location.href) window.history.pushState(null, "", target);
+      else if (!samePage) router.push(target, { scroll: false });
       setState((old) => ({ ...old, phase: "covered" }));
     });
     return () => {
@@ -133,26 +136,25 @@ export function MenuProvider({ children }: { children: ReactNode }) {
     setState((old) => (old.phase === "open" ? { ...old, phase: "closing", turned: false } : old));
   }, [pathname]);
 
-  // Trang có cuộn mượt cho link #. Bấm Back thì trình duyệt cũng cuộn mượt về chỗ cũ, nhìn như trang bị
-  // trôi, nên tắt cuộn mượt trong lúc đó. Bấm link # cũng báo popstate, nên phải nhớ lần bấm để chừa ra.
   useEffect(() => {
     const root = document.documentElement;
-    let clickedAt = -Infinity;
     let timer = 0;
-    function remember(event: Event) {
-      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) clickedAt = performance.now();
-    }
-    function jump() {
-      if (performance.now() - clickedAt < 100) return;
+    function onPopState(event: PopStateEvent) {
+      // Bấm link # cũng báo popstate, nhưng mục lịch sử đó chưa có dữ liệu của Next. Không ghi vào thì
+      // sau này Back về đó Next bỏ qua: địa chỉ đổi mà trang đứng yên.
+      if (!event.state) {
+        window.history.replaceState(null, "", window.location.href);
+        return;
+      }
+      // Trang có cuộn mượt cho link #. Khi Back, trình duyệt cũng cuộn mượt về chỗ cũ, nhìn như trang bị
+      // trôi, nên tắt cuộn mượt trong lúc đó.
       root.style.scrollBehavior = "auto";
       clearTimeout(timer);
       timer = window.setTimeout(() => root.style.removeProperty("scroll-behavior"), 500);
     }
-    document.addEventListener("click", remember, true);
-    window.addEventListener("popstate", jump);
+    window.addEventListener("popstate", onPopState);
     return () => {
-      document.removeEventListener("click", remember, true);
-      window.removeEventListener("popstate", jump);
+      window.removeEventListener("popstate", onPopState);
       clearTimeout(timer);
     };
   }, []);
